@@ -1,38 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="./favicons/pokeball.png">
     <link rel="stylesheet" href="./css/style.css">
     <script defer src="./js/script.js"></script>
-    
-
     <title>Pokédex</title>
 </head>
 <body>
     <main>
-        <img src="#"
-        alt="pokemon" alt="pokemon" class="pokemon_image">
-        <h1 class="pokemon_data">
-            <span class="pokemon_number"></span> - 
-            <span class="pokemon_name"></span>
-        </h1>
+        <div class="top-controls">
+            <button type="button" class="mini-btn btn-shiny" title="Alternar Shiny (Tecla S)">✨ Normal</button>
+            <button type="button" class="mini-btn btn-stats" title="Ver Status Base">📊 Status</button>
+            <button type="button" class="mini-btn btn-random" title="Pokémon Aleatório">🎲</button>
+        </div>
+
+        <img src="#" alt="pokemon" class="pokemon_image">
+
+        <div class="pokemon_data">
+            <h1 class="pokemon_title">
+                <span class="pokemon_number"></span> -
+                <span class="pokemon_name"></span>
+            </h1>
+            <p class="pokemon_types"></p>
+            <p class="pokemon_meta"></p>
+        </div>
+
+        <div class="stats_overlay hidden" id="statsOverlay">
+            <div class="stats_header">
+                <span>Status Base</span>
+                <button type="button" class="stats_close" id="btnCloseStats">✕</button>
+            </div>
+            <div class="stats_list" id="statsList"></div>
+        </div>
+
         <form class="form">
-            <input 
-            type="search"
-            class="input_search"
-            placeholder="Nome ou Número"
-            required
+            <input
+                type="search"
+                class="input_search"
+                placeholder="Nome ou Número"
+                required
             />
         </form>
+
         <div class="buttons">
-            <button class="button btn-prev">◀ Anterior</button>
-            <button class="button btn-next">Próximo ▶</button>
-
-
+            <button type="button" class="button btn-prev">◀ Ant.</button>
+            <button type="button" class="button btn-cry" disabled>🔊 Grito</button>
+            <button type="button" class="button btn-next">Próx. ▶</button>
         </div>
-        <img src="./images/pokedex.png" alt="podedex" class="podedex">
+
+        <img src="./images/pokedex.png" alt="pokedex" class="pokedex">
     </main>
 </body>
 </html>
