@@ -14,7 +14,6 @@ body {
 }
 
 main {
-   
     display: inline-block;
     margin-top: 2%;
     padding: 15px;
@@ -25,44 +24,239 @@ main {
     width: 100%;
     max-width: 425px;
 }
+
+.top-controls {
+    position: absolute;
+    top: 26.5%;
+    left: 22%;
+    width: 52%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    z-index: 3;
+}
+
+.mini-btn {
+    padding: 2px 6px;
+    border: 1.5px solid #222;
+    border-radius: 4px;
+    background-color: #3a444d;
+    color: #fff;
+    font-size: clamp(6.5px, 2.2vw, 10px);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: -1px 2px 0 #111;
+}
+
+.mini-btn:active {
+    transform: translateY(1px);
+    box-shadow: none;
+}
+
+.btn-shiny.active {
+    background-color: #d69e2e;
+    color: #1a202c;
+}
+
 .pokemon_image {
-    width: 65px;
     position: absolute;
     bottom: 55%;
     left: 50%;
     transform: translate(-63%, 0);
-    height: 10%;
+    height: 12.5%;
+    max-width: 22%;
+    object-fit: contain;
 }
+
 .pokemon_data {
     position: absolute;
-    font-weight:  600;
-    font-size: clamp(8px, 5vw, 25px);
+    font-weight: 600;
+    font-size: clamp(8px, 4vw, 18px);
     color: #aaa;
-    top: 54.5%;
-    right: 27%;
-
+    top: 53.5%;
+    left: 24%;
+    width: 49%;
+    text-align: right;
 }
+
+.pokemon_title {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.05;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 .pokemon_name {
     color: #3a444d;
     text-transform: capitalize;
 }
+
+.pokemon_types {
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.pokemon_meta {
+    margin-top: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 1px 5px;
+    font-size: clamp(6px, 2.1vw, 9.5px);
+    color: #3a444d;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.pokemon_meta span {
+    white-space: nowrap;
+}
+
+.pokemon_meta strong {
+    color: #55606b;
+    font-weight: 700;
+}
+
+.types-label {
+    font-size: clamp(6.5px, 2.3vw, 10px);
+    color: #55606b;
+    font-weight: 700;
+}
+
+.type-badge {
+    display: inline-block;
+    padding: 0.5px 5px;
+    border-radius: 999px;
+    font-size: clamp(6.5px, 2.2vw, 10px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.type-normal   { background-color: #a8a77a; color: #1f2428; text-shadow: none; }
+.type-fighting { background-color: #c22e28; }
+.type-flying   { background-color: #a98ff3; color: #1f2428; text-shadow: none; }
+.type-poison   { background-color: #a33ea1; }
+.type-ground   { background-color: #e2bf65; color: #1f2428; text-shadow: none; }
+.type-rock     { background-color: #b6a136; color: #1f2428; text-shadow: none; }
+.type-bug      { background-color: #a6b91a; color: #1f2428; text-shadow: none; }
+.type-ghost    { background-color: #735797; }
+.type-steel    { background-color: #b7b7ce; color: #1f2428; text-shadow: none; }
+.type-fire     { background-color: #ee8130; }
+.type-water    { background-color: #6390f0; }
+.type-grass    { background-color: #7ac74c; color: #1f2428; text-shadow: none; }
+.type-electric { background-color: #f7d02c; color: #1f2428; text-shadow: none; }
+.type-psychic  { background-color: #f95587; }
+.type-ice      { background-color: #96d9d6; color: #1f2428; text-shadow: none; }
+.type-dragon   { background-color: #6f35fc; }
+.type-dark     { background-color: #705746; }
+.type-fairy    { background-color: #d685ad; color: #1f2428; text-shadow: none; }
+.type-unknown  { background-color: #68a090; }
+
+/* Painel sobreposto de Status Base */
+.stats_overlay {
+    position: absolute;
+    top: 29%;
+    left: 19%;
+    width: 56%;
+    background: rgba(243, 244, 246, 0.97);
+    border: 2px solid #2d3748;
+    border-radius: 6px;
+    padding: 6px 8px;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    text-align: left;
+}
+
+.stats_overlay.hidden {
+    display: none;
+}
+
+.stats_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(8px, 2.6vw, 11px);
+    font-weight: 800;
+    color: #2d3748;
+    border-bottom: 1px solid #cbd5e0;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+}
+
+.stats_close {
+    background: #e53e3e;
+    color: #fff;
+    border: none;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.stats_list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: 52px 24px 1fr;
+    align-items: center;
+    gap: 4px;
+    font-size: clamp(6.5px, 2vw, 9.5px);
+    font-weight: 700;
+    color: #2d3748;
+}
+
+.stat-val {
+    text-align: right;
+    color: #4a5568;
+}
+
+.stat-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: #cbd5e0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    background: #3182ce;
+    border-radius: 999px;
+}
+
 .form {
     position: absolute;
     width: 65%;
     top: 65%;
     left: 13.5%;
 }
+
 .input_search {
     width: 100%;
     padding: 4%;
     outline: none;
     border: 2px solid #333;
-    border-radius:  5px;
+    border-radius: 5px;
     font-weight: 600;
     color: #3a444d;
     font-size: clamp(8px, 5vw, 1rem);
-    box-shadow: -3px 4px 0 #888,  -5px 7px 0 #333
+    box-shadow: -3px 4px 0 #888, -5px 7px 0 #333;
 }
+
 .buttons {
     position: absolute;
     bottom: 10%;
@@ -70,23 +264,33 @@ main {
     width: 65%;
     transform: translate(-57%, 0);
     display: flex;
-    gap: 20px;
-
+    gap: 10px;
 }
+
 .button {
-    width: 50%;
+    flex: 1;
     padding: 3%;
     border: 2px solid #000;
-    border-radius:  5px;
-    font-size: clamp(5px, 5vw, 1rem);
+    border-radius: 5px;
+    font-size: clamp(5px, 4vw, 0.9rem);
     font-weight: 600;
     color: white;
     background-color: #444;
     box-shadow: -2px 3px 0 #222, -4px 6px 0 #000;
+    cursor: pointer;
 }
-.button:active {
-    box-shadow: inset -4px 4px 0 #222;
-    font-size: 0.9rem;
-   
 
+.btn-cry {
+    background-color: #2b6cb0;
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.button:active:not(:disabled) {
+    box-shadow: inset -4px 4px 0 #222;
+    transform: translateY(1px);
 }
